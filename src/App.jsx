@@ -135,7 +135,7 @@ const SAMPLE_PORTRAITS = {
     front: '/female-front.png',
     left: '/female-left.png',
     right: '/female-right.png',
-    body: '/female-body.png',
+    body: '/female-fullbody.png',
   },
 };
 
@@ -1402,7 +1402,10 @@ export default function App() {
 
   // Animated AI Scanning step progress (0 to 4)
   const [scanStage, setScanStage] = useState(0);
-
+  const [aiAnalysis, setAiAnalysis] = useState(null);
+const [scanError, setScanError] = useState('');
+const [isLiveScan, setIsLiveScan] = useState(false);
+ 
   // AI-inferred defaults + optional 1-tap vibe filter (no manual quiz required)
   const [userPrefs, setUserPrefs] = useState({
     hairTexture: 'Wavy',
@@ -1456,20 +1459,84 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToastMsg(''), 2400);
   };
 
-  // Drive the 2-second animated AI scanning sequence when step === 4
   useEffect(() => {
     if (step !== 4) return;
     setScanStage(0);
-    const timers = [
-      setTimeout(() => setScanStage(1), 450),
-      setTimeout(() => setScanStage(2), 950),
-      setTimeout(() => setScanStage(3), 1450),
-      setTimeout(() => setScanStage(4), 1950),
-      setTimeout(() => setStep(5), 2350),
-    ];
-    return () => timers.forEach(clearTimeout);
-  }, [step]);
+    setScanError('');
 
+    const hasRealUploads =
+      !usedSamplePhotos &&
+      Object.values(photos).some(
+        (val) => typeof val === 'string' && val.startsWith('data:image/')
+      );
+
+    // Demo sample photos stay instant and clearly marked as demo mode
+    if (!hasRealUploads) {
+      const timers = [
+        setTimeout(() => setScanStage(1), 400),
+        setTimeout(() => setScanStage(2), 850),
+        setTimeout(() => setScanStage(3), 1300),
+        setTimeout(() => setScanStage(4), 1750),
+        setTimeout(() => {
+          setAiAnalysis(null);
+          setIsLiveScan(false);
+          showToast('Demo mode: upload your own photos for live AI scanning.');
+          setStep(5);
+        }, 2100),
+      ];
+      return () => timers.forEach(clearTimeout);
+    }
+
+    const controller = new AbortController();
+    let cancelled = false;
+    let finishTimer = null;
+
+    // Gentle stage progress while waiting for Gemini Vision
+    const progressTimers = [
+      setTimeout(() => !cancelled && setScanStage(1), 500),
+      setTimeout(() => !cancelled && setScanStage(2), 1800),
+      setTimeout(() => !cancelled && setScanStage(3), 3500),
+    ];
+
+    (async () => {
+      try {
+        const res = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ photos, userProfile }),
+          signal: controller.signal,
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error || `Analysis failed (HTTP ${res.status})`);
+        }
+
+        if (cancelled) return;
+        progressTimers.forEach(clearTimeout);
+        setAiAnalysis(data);
+        setIsLiveScan(true);
+        setScanStage(4);
+        finishTimer = setTimeout(() => {
+          if (!cancelled) setStep(5);
+        }, 400);
+      } catch (err) {
+        if (cancelled || err?.name === 'AbortError') return;
+        progressTimers.forEach(clearTimeout);
+        const msg = err?.message || 'Could not complete live scan. Please try again.';
+        setScanError(msg);
+        showToast(msg);
+        setStep(3);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      progressTimers.forEach(clearTimeout);
+      if (finishTimer) clearTimeout(finishTimer);
+    };
+  }, [step]);
   // Keep Surprise Combo synced with the user's selected Gender
   useEffect(() => {
     const validHairs = CATALOG_ITEMS.filter(
@@ -1506,12 +1573,49 @@ export default function App() {
   }, [userProfile.gender]);
 
   // Handle local photo upload
-  const handlePhotoUpload = (slot, event) => {
+  const compressImageToDataUrl = (file, maxSize = 800, quality = 0.72) =>
+    new Promise((resolve, reject) => {
+      const tempUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          URL.revokeObjectURL(tempUrl);
+          resolve(dataUrl);
+        } catch (err) {
+          URL.revokeObjectURL(tempUrl);
+          reject(err);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(tempUrl);
+        reject(new Error('Could not read that image. Try a JPG or PNG photo.'));
+      };
+      img.src = tempUrl;
+    });
+
+  // Handle local photo upload (resize + encode as JPEG data URL for AI analysis)
+  const handlePhotoUpload = async (slot, event) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    const url = URL.createObjectURL(file);
-    setPhotos((prev) => ({ ...prev, [slot]: url }));
-    setUsedSamplePhotos(false);
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      setPhotos((prev) => ({ ...prev, [slot]: dataUrl }));
+      setUsedSamplePhotos(false);
+      setAiAnalysis(null);
+      setIsLiveScan(false);
+      setScanError('');
+    } catch (err) {
+      showToast(err?.message || 'Could not process that photo.');
+    } finally {
+      event.target.value = '';
+    }
   };
 
   // Simulate Sample Multi-Angle Daylight Scan
@@ -2157,52 +2261,37 @@ export default function App() {
             </div>
 
             {/* Colors to Avoid */}
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-slate-800">3 Colors to Avoid</span>
-                <span className="text-[10px] text-rose-600 font-semibold">Washes Out Tone</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {AVOID_COLORS.map((c) => (
-                  <div
-                    key={c.name}
-                    className="flex items-center gap-1.5 p-1.5 rounded-xl bg-slate-50 border border-slate-100"
-                  >
-                    <div
-                      className="w-5 h-5 rounded-md border border-black/10 shrink-0"
-                      style={{ backgroundColor: c.hex }}
-                    />
-                    <span className="text-[10px] font-medium text-slate-600 leading-tight">
-                      {c.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Age-Aware Skin Notes */}
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-slate-800">
-                  Age-Aware Skin Notes ({userProfile.ageRange})
-                </span>
-                <span className="text-[10px] text-slate-400">Cosmetic · Non-medical</span>
-              </div>
-              <div className="space-y-1.5">
-                {skinNotes.map((note, idx) => (
-                  <div
-                    key={idx}
-                    className={`px-2.5 py-2 rounded-xl text-[11px] font-medium leading-snug ${
-                      note.tone === 'emerald'
-                        ? 'bg-emerald-50 text-emerald-900'
-                        : 'bg-amber-50 text-amber-900'
-                    }`}
-                  >
-                    • {note.text}
-                  </div>
-                ))}
-              </div>
-            </div>
+<div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+  <div className="flex items-center justify-between mb-2">
+    <span className="text-xs font-bold text-slate-800">3 Colors to Avoid</span>
+    <span className="text-[10px] text-rose-600 font-semibold">
+      {isLiveScan ? 'Live AI · Washes Out Tone' : 'Demo Preset'}
+    </span>
+  </div>
+  <div className="grid grid-cols-1 gap-2">
+    {(aiAnalysis?.avoidColors?.length ? aiAnalysis.avoidColors : AVOID_COLORS).map((c, idx) => (
+      <div
+        key={c.name || idx}
+        className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100"
+      >
+        <div
+          className="w-6 h-6 rounded-md border border-black/10 shrink-0 mt-0.5"
+          style={{ backgroundColor: c.hex }}
+        />
+        <div className="min-w-0">
+          <div className="text-[11px] font-semibold text-slate-700 leading-tight">
+            {c.name}
+          </div>
+          {c.reason && (
+            <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
+              {c.reason}
+            </p>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
 
             {/* Optional 1-Tap Vibe Preference (No mandatory form) */}
             <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
