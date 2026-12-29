@@ -1878,22 +1878,22 @@ const [isLiveScan, setIsLiveScan] = useState(false);
   const renderOnboarding = () => {
     if (step === 1) {
       return (
-        <div className="flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-emerald-50/70 via-slate-50 to-slate-50">
+        <div className="flex-1 flex flex-col justify-between p-6 bg-gradient-to-b from-[#FDF2F0]/70 via-slate-50 to-slate-50">
           <div className="pt-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FCE8E4] text-[#9E3528] text-xs font-semibold mb-6">
               <Sparkles className="w-3.5 h-3.5" />
               AI Personal Styling Assistant · @getveyra
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              Vey<span className="text-emerald-700">ra</span>
+              Vey<span className="text-[#C84A39]">ra</span>
             </h1>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-3 py-1 rounded-full">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#9E3528] bg-[#FDF2F0] border border-[#F5C7BE]/70 px-3 py-1 rounded-full">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C84A39]" />
               Score the style, not the person.
             </p>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
               Upload <span className="font-semibold text-slate-900">3 quick face angles</span> — our AI detects your face shape, jawline, undertone, and best colors automatically.{' '}
-              <span className="font-semibold text-emerald-800">No confusing quizzes.</span>
+              <span className="font-semibold text-[#9E3528]">No confusing quizzes.</span>
             </p>
 
             <div className="mt-8 space-y-3">
@@ -1918,7 +1918,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   key={idx}
                   className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FDF2F0] text-[#C84A39] flex items-center justify-center shrink-0">
                     <feat.icon className="w-4 h-4" />
                   </div>
                   <div>
@@ -1932,12 +1932,12 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
           <div className="pt-6 space-y-3">
             <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-100/90 px-3.5 py-2.5 rounded-xl">
-              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#C84A39] shrink-0" />
               <span>Photos are analyzed locally for style traits only — delete anytime.</span>
             </div>
             <button
               onClick={() => setStep(2)}
-              className="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-700/20 transition flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-2xl bg-[#C84A39] hover:bg-[#B53F30] active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-[#C84A39]/20 transition flex items-center justify-center gap-2"
             >
               Get Started
               <ChevronRight className="w-5 h-5" />
@@ -1958,7 +1958,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+              <span className="text-xs font-semibold text-[#C84A39] bg-[#FDF2F0] px-3 py-1 rounded-full">
                 Step 1 of 2 · About You
               </span>
               <div className="w-9" />
@@ -1982,7 +1982,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     setUserProfile((p) => ({ ...p, name: e.target.value }))
                   }
                   placeholder="e.g., Alex or Priya"
-                  className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15"
+                  className="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#E05A47] focus:ring-2 focus:ring-[#E05A47]/15"
                 />
               </div>
 
@@ -2002,8 +2002,8 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                         }
                         className={`py-3.5 px-2 rounded-2xl border text-xs font-bold transition ${
                           active
-                            ? 'bg-emerald-700 border-emerald-700 text-white shadow-sm'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300'
+                            ? 'bg-[#C84A39] border-[#C84A39] text-white shadow-sm'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-[#F2B5AA]'
                         }`}
                       >
                         {opt}
@@ -2059,7 +2059,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                       }));
                     }}
                     placeholder="Or type exact age (optional)"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#E05A47]"
                   />
                 </div>
               </div>
@@ -2069,7 +2069,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           <div className="pt-6">
             <button
               onClick={() => setStep(3)}
-              className="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-700/20 transition flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-2xl bg-[#C84A39] hover:bg-[#B53F30] active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-[#C84A39]/20 transition flex items-center justify-center gap-2"
             >
               Continue to Photo Scan
               <ChevronRight className="w-5 h-5" />
@@ -2122,7 +2122,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+              <span className="text-xs font-semibold text-[#C84A39] bg-[#FDF2F0] px-3 py-1 rounded-full">
                 Step 2 of 2 · Photo Scan
               </span>
               <div className="w-9" />
@@ -2144,7 +2144,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             {/* Instant 1-tap sample button */}
             <button
               onClick={handleUseSamplePhotos}
-              className="mt-3.5 w-full py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-sm flex items-center justify-center gap-2 transition"
+              className="mt-3.5 w-full py-3 px-4 rounded-2xl bg-[#FDF2F0] hover:bg-[#FCE8E4] border border-[#F5C7BE] text-[#9E3528] font-semibold text-sm flex items-center justify-center gap-2 transition"
             >
               <Sparkles className="w-4 h-4" />
               Use Sample Multi-Angle Photos
@@ -2161,7 +2161,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     onClick={() => slot.ref.current?.click()}
                     className={`cursor-pointer p-3 rounded-2xl border transition flex items-center gap-3 ${
                       value
-                        ? 'bg-white border-emerald-500 ring-1 ring-emerald-500/20'
+                        ? 'bg-white border-[#E05A47] ring-1 ring-[#E05A47]/20'
                         : 'bg-white border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -2211,7 +2211,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                       <p className="text-[11px] text-slate-500 mt-0.5">{slot.desc}</p>
                     </div>
                     {value ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[#E05A47] shrink-0" />
                     ) : (
                       <Camera className="w-4 h-4 text-slate-400 shrink-0" />
                     )}
@@ -2227,7 +2227,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               onClick={() => setStep(4)}
               className={`w-full py-4 rounded-2xl font-semibold text-base transition flex items-center justify-center gap-2 ${
                 canContinue
-                  ? 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-md shadow-emerald-700/20'
+                  ? 'bg-[#C84A39] hover:bg-[#B53F30] text-white shadow-md shadow-[#C84A39]/20'
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }`}
             >
@@ -2249,9 +2249,9 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
       return (
         <div className="flex-1 flex flex-col items-center justify-center p-6 bg-slate-50">
-          <div className="w-20 h-20 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center relative mb-6 shadow-sm">
+          <div className="w-20 h-20 rounded-3xl bg-[#FCE8E4] text-[#C84A39] flex items-center justify-center relative mb-6 shadow-sm">
             <ScanFace className="w-10 h-10 animate-pulse" />
-            <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center">
+            <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#C84A39] text-white flex items-center justify-center">
               <Loader2 className="w-4 h-4 animate-spin" />
             </div>
           </div>
@@ -2269,16 +2269,16 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   key={label}
                   className={`p-3.5 rounded-2xl border flex items-center gap-3 transition-all ${
                     done
-                      ? 'bg-white border-emerald-200 text-slate-900'
+                      ? 'bg-white border-[#F5C7BE] text-slate-900'
                       : active
-                      ? 'bg-emerald-50/70 border-emerald-300 text-emerald-900'
+                      ? 'bg-[#FDF2F0]/70 border-[#F2B5AA] text-[#111827]'
                       : 'bg-slate-100/60 border-slate-200/60 text-slate-400'
                   }`}
                 >
                   {done ? (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#E05A47] shrink-0" />
                   ) : active ? (
-                    <Loader2 className="w-5 h-5 text-emerald-700 animate-spin shrink-0" />
+                    <Loader2 className="w-5 h-5 text-[#C84A39] animate-spin shrink-0" />
                   ) : (
                     <div className="w-5 h-5 rounded-full border-2 border-slate-300 shrink-0" />
                   )}
@@ -2299,7 +2299,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
     return (
       <div className="flex-1 flex flex-col justify-between p-5 bg-slate-50 overflow-y-auto">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCE8E4] text-[#9E3528] text-xs font-semibold">
             <CheckCircle2 className="w-3.5 h-3.5" />
             {isLiveScan ? 'Live AI Analysis' : 'Demo Preset · Sample Scan'}
           </div>
@@ -2328,7 +2328,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
            <span className="text-[10px] font-semibold uppercase text-slate-400">
              Face Shape
            </span>
-           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-[#FDF2F0] text-[#C84A39]">
              {isLiveScan ? 'Live AI' : 'Demo'}
            </span>
          </div>
@@ -2346,7 +2346,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
            <span className="text-[10px] font-semibold uppercase text-slate-400">
              Undertone
            </span>
-           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-[#FDF2F0] text-[#C84A39]">
              {isLiveScan ? 'Live AI' : 'Demo'}
            </span>
          </div>
@@ -2364,7 +2364,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
   <div className="flex items-center justify-between mb-2">
     <span className="text-xs font-bold text-slate-800">Your 5 Best Colors</span>
-    <span className="text-[10px] text-emerald-700 font-semibold">
+    <span className="text-[10px] text-[#C84A39] font-semibold">
       {isLiveScan ? 'Live AI · High Harmony' : 'Demo Preset'}
     </span>
   </div>
@@ -2451,7 +2451,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     onClick={() => setUserPrefs((p) => ({ ...p, vibe: opt.val }))}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition ${
                       userPrefs.vibe === opt.val
-                        ? 'bg-emerald-700 text-white'
+                        ? 'bg-[#C84A39] text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -2466,7 +2466,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
         <div className="pt-4">
           <button
             onClick={() => setStep(6)}
-            className="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-base shadow-md shadow-emerald-700/20 transition flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-[#C84A39] hover:bg-[#B53F30] text-white font-semibold text-base shadow-md shadow-[#C84A39]/20 transition flex items-center justify-center gap-2"
           >
             See My Matches
             <ChevronRight className="w-5 h-5" />
@@ -2506,7 +2506,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             {forYouCategory !== 'All' && (
               <button
                 onClick={() => handleForYouCategorySelect('All')}
-                className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 transition"
+                className="text-[11px] font-semibold text-[#C84A39] hover:text-[#9E3528] transition"
               >
                 Show All
               </button>
@@ -2521,15 +2521,15 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   onClick={() => handleForYouCategorySelect(id)}
                   className={`p-3.5 rounded-2xl border flex flex-col items-center justify-center gap-2 transition active:scale-[0.98] ${
                     isActive
-                      ? 'bg-emerald-700 border-emerald-700 text-white shadow-md shadow-emerald-700/20'
-                      : 'bg-white border-slate-200/90 text-slate-800 hover:border-emerald-300 shadow-xs'
+                      ? 'bg-[#C84A39] border-[#C84A39] text-white shadow-md shadow-[#C84A39]/20'
+                      : 'bg-white border-slate-200/90 text-slate-800 hover:border-[#F2B5AA] shadow-xs'
                   }`}
                 >
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center transition ${
                       isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-emerald-50 text-emerald-700'
+                        : 'bg-[#FDF2F0] text-[#C84A39]'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -2550,7 +2550,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                 onClick={() => setContextFilter(pill)}
                 className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                   contextFilter === pill
-                    ? 'bg-emerald-700 text-white shadow-sm'
+                    ? 'bg-[#C84A39] text-white shadow-sm'
                     : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -2568,7 +2568,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                 onClick={() => setForYouSubFilter(pill)}
                 className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                   forYouSubFilter === pill
-                    ? 'bg-emerald-700 text-white shadow-sm'
+                    ? 'bg-[#C84A39] text-white shadow-sm'
                     : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -2586,7 +2586,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                 onClick={() => setForYouSubFilter(pill)}
                 className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                   forYouSubFilter === pill
-                    ? 'bg-emerald-700 text-white shadow-sm'
+                    ? 'bg-[#C84A39] text-white shadow-sm'
                     : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -2597,8 +2597,8 @@ const [isLiveScan, setIsLiveScan] = useState(false);
         )}
 
         {forYouCategory === 'All' && (
-          <div className="px-3.5 py-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-2 text-xs text-emerald-900">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+          <div className="px-3.5 py-2.5 rounded-xl bg-[#FDF2F0]/70 border border-[#FADCD6] flex items-center gap-2 text-xs text-[#111827]">
+            <Sparkles className="w-3.5 h-3.5 text-[#C84A39] shrink-0" />
             <span>
               Tap <strong>Hair</strong>, <strong>Skin</strong>, or <strong>Dress</strong> above for tailored length, routine, or occasion filters.
             </span>
@@ -2612,12 +2612,12 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             className="cursor-pointer p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C84A39]">
                 <Sparkles className="w-3.5 h-3.5" />
                 Top {forYouCategory === 'All' ? 'AI' : forYouCategory} Pick
                 {activeFilterLabel !== 'All' ? ` · ${activeFilterLabel}` : ''}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold">
+              <span className="px-2.5 py-1 rounded-full bg-[#C84A39] text-white text-xs font-bold">
                 {topPick.matchScore}% Match
               </span>
             </div>
@@ -2631,9 +2631,9 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   {topPick.title}
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 line-clamp-2">{topPick.why[0]}</p>
-                <div className="mt-2.5 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-100 flex items-start gap-2">
-                  <Award className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
-                  <p className="text-[11px] text-emerald-950 leading-snug line-clamp-2">
+                <div className="mt-2.5 p-2.5 rounded-xl bg-[#FDF2F0]/80 border border-[#FADCD6] flex items-start gap-2">
+                  <Award className="w-3.5 h-3.5 text-[#C84A39] shrink-0 mt-0.5" />
+                  <p className="text-[11px] text-[#111827] leading-snug line-clamp-2">
                     <span className="font-bold">Stylist’s Tip:</span>{' '}
                     {topPick?.stylistTip || getEliteAdvisorInsights(topPick, userProfile).stylistTip}
                   </p>
@@ -2654,7 +2654,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               <div
                 key={item.id}
                 onClick={() => setSelectedItem({ ...item, activeContext: activeContextForModal })}
-                className="cursor-pointer w-44 shrink-0 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-emerald-300 transition"
+                className="cursor-pointer w-44 shrink-0 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-[#F2B5AA] transition"
               >
                 <div className="relative">
                   <ItemVisual item={item} compact />
@@ -2663,7 +2663,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   </span>
                 </div>
                 <div className="mt-2.5">
-                  <span className="text-[10px] font-medium text-emerald-700">
+                  <span className="text-[10px] font-medium text-[#C84A39]">
                     {item.category === 'Outfits' ? 'Dress' : item.category}
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 line-clamp-2 mt-0.5">
@@ -2689,11 +2689,11 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               <div
                 key={item.id}
                 onClick={() => setSelectedItem({ ...item, activeContext: activeContextForModal })}
-                className="cursor-pointer p-3 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-3 hover:border-emerald-300 transition"
+                className="cursor-pointer p-3 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-3 hover:border-[#F2B5AA] transition"
               >
                 <div className="relative w-14 h-14 shrink-0">
                   <StyleImage item={item} compact className="w-14 h-14 rounded-xl" />
-                  <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-emerald-700 text-white text-[9px] font-bold shadow-xs">
+                  <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-[#C84A39] text-white text-[9px] font-bold shadow-xs">
                     {item.matchScore}%
                   </span>
                 </div>
@@ -2712,7 +2712,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
         {/* Coming Soon: Style Twins & Creator Looks Teaser Card */}
         <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-md">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FDF2F0]0/20 text-[#F2A699] text-[10px] font-bold uppercase tracking-wider">
             <Users className="w-3 h-3" />
             Coming Soon · Phase 2
           </div>
@@ -2730,7 +2730,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               }}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                 waitlistUser
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-[#E05A47] text-white'
                   : 'bg-white text-slate-900 hover:bg-slate-100'
               }`}
             >
@@ -2748,7 +2748,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               }}
               className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border transition ${
                 waitlistCreator
-                  ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                  ? 'bg-[#FDF2F0]0/20 border-[#EA8C7E] text-[#FADCD6]'
                   : 'border-slate-600 text-slate-200 hover:bg-slate-700'
               }`}
             >
@@ -2770,7 +2770,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           value={exploreSearch}
           onChange={(e) => setExploreSearch(e.target.value)}
           placeholder="Search cuts, linen, blazer, SPF..."
-          className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600"
+          className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#E05A47]"
         />
       </div>
 
@@ -2785,7 +2785,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             }}
             className={`py-2 rounded-xl text-xs font-bold transition ${
               exploreCategory === cat
-                ? 'bg-white text-emerald-800 shadow-sm'
+                ? 'bg-white text-[#9E3528] shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -2815,7 +2815,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           onClick={() => setSortByMatch((prev) => !prev)}
           className={`shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold flex items-center gap-1 transition ${
             sortByMatch
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-[#FDF2F0] border-[#F5C7BE] text-[#9E3528]'
               : 'bg-white border-slate-200 text-slate-600'
           }`}
         >
@@ -2838,12 +2838,12 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               <div
                 key={item.id}
                 onClick={() => setSelectedItem({ ...item, activeContext: 'All' })}
-                className="cursor-pointer p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-emerald-300 transition flex flex-col justify-between"
+                className="cursor-pointer p-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-[#F2B5AA] transition flex flex-col justify-between"
               >
                 <div>
                   <div className="relative">
                     <ItemVisual item={item} compact />
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold shadow-sm">
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#C84A39] text-white text-[10px] font-bold shadow-sm">
                       {item.matchScore}% Match
                     </span>
                     <button
@@ -2855,7 +2855,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     >
                       <Bookmark
                         className={`w-3.5 h-3.5 ${
-                          isSaved ? 'fill-emerald-700 text-emerald-700' : 'text-slate-500'
+                          isSaved ? 'fill-[#C84A39] text-[#C84A39]' : 'text-slate-500'
                         }`}
                       />
                     </button>
@@ -2866,7 +2866,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                         {item.subCategory}
                       </span>
                       {item.category === 'Skin' && item.ageTags ? (
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 shrink-0">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#FDF2F0] text-[#C84A39] shrink-0">
                           {item.ageTags.includes(userProfile.ageRange)
                             ? userProfile.ageRange
                             : item.ageTags[0]}
@@ -2918,7 +2918,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               onClick={() => setSurpriseOccasion(occ)}
               className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                 surpriseOccasion === occ
-                  ? 'bg-emerald-700 text-white shadow-sm'
+                  ? 'bg-[#C84A39] text-white shadow-sm'
                   : 'bg-white text-slate-600 border border-slate-200'
               }`}
             >
@@ -2931,18 +2931,18 @@ const [isLiveScan, setIsLiveScan] = useState(false);
         <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm">
           <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C84A39]">
                 {surpriseOccasion} Look
               </span>
               <h3 className="text-sm font-bold text-slate-900 mt-0.5">
                 Head-to-Toe Compatibility
               </h3>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-600 flex flex-col items-center justify-center">
-              <span className="text-base font-extrabold text-emerald-800 leading-none">
+            <div className="w-14 h-14 rounded-2xl bg-[#FDF2F0] border-2 border-[#E05A47] flex flex-col items-center justify-center">
+              <span className="text-base font-extrabold text-[#9E3528] leading-none">
                 {comboScore}%
               </span>
-              <span className="text-[9px] font-semibold text-emerald-600">MATCH</span>
+              <span className="text-[9px] font-semibold text-[#E05A47]">MATCH</span>
             </div>
           </div>
 
@@ -2960,7 +2960,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   key={key}
                   className={`p-3 rounded-xl border transition flex items-center gap-3 ${
                     isLocked
-                      ? 'bg-emerald-50/50 border-emerald-300'
+                      ? 'bg-[#FDF2F0]/50 border-[#F2B5AA]'
                       : 'bg-slate-50/70 border-slate-200/80'
                   }`}
                 >
@@ -2985,7 +2985,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                         <span className="text-[10px] font-bold uppercase text-slate-400">
                           {label}
                         </span>
-                        <span className="text-[10px] font-bold text-emerald-700">
+                        <span className="text-[10px] font-bold text-[#C84A39]">
                           · {itemScore}%
                         </span>
                       </div>
@@ -3001,7 +3001,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     title={isLocked ? 'Unlock item' : 'Lock item'}
                     className={`p-2 rounded-xl border transition shrink-0 ${
                       isLocked
-                        ? 'bg-emerald-700 border-emerald-700 text-white'
+                        ? 'bg-[#C84A39] border-[#C84A39] text-white'
                         : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
                     }`}
                   >
@@ -3014,7 +3014,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
           <button
             onClick={() => generateCombo()}
-            className="mt-4 w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-700/20 transition flex items-center justify-center gap-2"
+            className="mt-4 w-full py-3.5 rounded-2xl bg-[#C84A39] hover:bg-[#B53F30] active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-[#C84A39]/20 transition flex items-center justify-center gap-2"
           >
             <RefreshCw className="w-4 h-4" />
             Generate New Combo
@@ -3029,7 +3029,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
       {/* Mini Profile & Style DNA Card */}
       <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#C84A39]">
             Your Profile & Style DNA
           </span>
           <h3 className="text-sm font-extrabold text-slate-900 truncate mt-0.5">
@@ -3041,7 +3041,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
         </div>
         <button
           onClick={() => setShowDnaModal(true)}
-          className="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0 transition"
+          className="px-3 py-2 rounded-xl bg-[#FDF2F0] hover:bg-[#FCE8E4] text-[#9E3528] text-xs font-bold shrink-0 transition"
         >
           Edit / Re-scan
         </button>
@@ -3084,7 +3084,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           </p>
           <button
             onClick={() => setActiveTab('explore')}
-            className="mt-4 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold"
+            className="mt-4 px-4 py-2 rounded-xl bg-[#C84A39] text-white text-xs font-semibold"
           >
             Explore Matches
           </button>
@@ -3099,12 +3099,12 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             >
               <div className="relative w-14 h-14 shrink-0">
                 <StyleImage item={item} compact className="w-14 h-14 rounded-xl" />
-                <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-emerald-700 text-white text-[9px] font-bold shadow-xs">
+                <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-[#C84A39] text-white text-[9px] font-bold shadow-xs">
                   {item.matchScore}%
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-[10px] font-semibold text-emerald-700">
+                <span className="text-[10px] font-semibold text-[#C84A39]">
                   {item.category} · {item.subCategory}
                 </span>
                 <h4 className="text-sm font-bold text-slate-900 truncate">
@@ -3157,7 +3157,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           {/* Modal Header */}
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C84A39]">
                 {selectedItem.category} · {selectedItem.subCategory}
               </span>
               <h3 className="text-base font-extrabold text-slate-900 leading-tight">
@@ -3184,7 +3184,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             {/* Score Hero + Breakdown Bars */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-emerald-700 text-white flex flex-col items-center justify-center shrink-0 shadow-md shadow-emerald-700/20">
+                <div className="w-16 h-16 rounded-2xl bg-[#C84A39] text-white flex flex-col items-center justify-center shrink-0 shadow-md shadow-[#C84A39]/20">
                   <span className="text-xl font-extrabold leading-none">{displayScore}%</span>
                   <span className="text-[9px] font-semibold tracking-wider mt-0.5">MATCH</span>
                 </div>
@@ -3197,7 +3197,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                       </div>
                       <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-emerald-600"
+                          className="h-full rounded-full bg-[#E05A47]"
                           style={{ width: `${b.value}%` }}
                         />
                       </div>
@@ -3208,9 +3208,9 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             </div>
 
             {/* 3-Layer Elite Stylist Verdict */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-950 to-slate-900 text-white shadow-sm space-y-2.5">
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-[#111827] to-slate-900 text-white shadow-sm space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#F2A699]">
                   <Award className="w-3.5 h-3.5" />
                   Master Stylist’s Playbook
                 </span>
@@ -3223,11 +3223,11 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               </p>
               <div className="pt-2 border-t border-white/10 space-y-1 text-[10px] text-slate-300">
                 <div>
-                  <span className="font-bold text-emerald-300">Layer 1 · Science:</span>{' '}
+                  <span className="font-bold text-[#F2A699]">Layer 1 · Science:</span>{' '}
                   {eliteInsights.scienceRule}
                 </div>
                 <div>
-                  <span className="font-bold text-emerald-300">Layer 2 · Trend & Data:</span>{' '}
+                  <span className="font-bold text-[#F2A699]">Layer 2 · Trend & Data:</span>{' '}
                   {eliteInsights.trendSignal}
                 </div>
               </div>
@@ -3244,7 +3244,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     key={idx}
                     className="flex items-start gap-2 text-xs text-slate-700 leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#E05A47] shrink-0 mt-0.5" />
                     <span>{reason}</span>
                   </li>
                 ))}
@@ -3253,12 +3253,12 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
             {/* Pros & Cons Side-by-Side */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 mb-2">
+              <div className="p-3 rounded-2xl bg-[#FDF2F0]/70 border border-[#FADCD6]">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#9E3528] mb-2">
                   <ThumbsUp className="w-3.5 h-3.5" />
                   Pros
                 </div>
-                <ul className="space-y-1.5 text-[11px] text-emerald-950">
+                <ul className="space-y-1.5 text-[11px] text-[#111827]">
                   {selectedItem.pros.map((p, i) => (
                     <li key={i}>• {p}</li>
                   ))}
@@ -3316,18 +3316,18 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               onClick={() => toggleSave(selectedItem.id)}
               className={`flex-1 py-3 rounded-2xl font-semibold text-sm border transition flex items-center justify-center gap-2 ${
                 isSaved
-                  ? 'bg-emerald-50 border-emerald-600 text-emerald-800'
+                  ? 'bg-[#FDF2F0] border-[#E05A47] text-[#9E3528]'
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
               }`}
             >
-              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-emerald-700' : ''}`} />
+              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-[#C84A39]' : ''}`} />
               {isSaved ? 'Saved' : 'Save'}
             </button>
             <button
               onClick={() =>
                 showToast(`Opening partner store for "${selectedItem.title || selectedItem.name}"...`)
               }
-              className="flex-1 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 py-3 rounded-2xl bg-[#C84A39] hover:bg-[#B53F30] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm"
             >
               View / Shop
               <ExternalLink className="w-4 h-4" />
@@ -3373,7 +3373,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   }}
                   className={`py-2 px-2 rounded-xl text-xs font-bold border transition ${
                     userProfile.gender === opt
-                      ? 'bg-emerald-700 border-emerald-700 text-white'
+                      ? 'bg-[#C84A39] border-[#C84A39] text-white'
                       : 'bg-slate-50 border-slate-200 text-slate-700'
                   }`}
                 >
@@ -3449,32 +3449,32 @@ const [isLiveScan, setIsLiveScan] = useState(false);
   // ============================================================================
 
   return (
-    <div className="min-h-screen bg-slate-200/70 flex justify-center font-sans text-slate-900">
-      <div className="w-full max-w-md min-h-screen bg-slate-50 shadow-2xl border-x border-slate-200/80 relative flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F6] flex justify-center font-sans text-[#111827]">
+      <div className="w-full max-w-md min-h-screen bg-white shadow-xl border-x border-slate-100 relative flex flex-col">
         {step < 6 ? (
           renderOnboarding()
         ) : (
           <>
             {/* Top App Header */}
-            <header className="sticky top-0 z-30 bg-slate-50/90 backdrop-blur-md px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-2">
+            <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-5 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-[#E05A47] text-white flex items-center justify-center font-extrabold text-sm shrink-0">
                   V
                 </div>
                 <div className="min-w-0">
                   <div className="text-sm font-extrabold tracking-tight text-slate-900 truncate">
                     Hi, {displayName}
                   </div>
-                  <div className="text-[10px] font-semibold text-emerald-700 leading-none">
+                  <div className="text-[10px] font-semibold text-[#C84A39] leading-none">
                     Veyra · @getveyra
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setShowDnaModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-emerald-300 text-[11px] font-bold text-slate-700 shadow-xs transition shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#F2B5AA] text-[11px] font-bold text-slate-700 shadow-xs transition shrink-0"
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-[#FDF2F0]0" />
                 {userProfile.gender === 'All / Unisex' ? 'Unisex' : userProfile.gender} ·{' '}
                 {userProfile.ageRange}
               </button>
@@ -3503,13 +3503,13 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`relative py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
-                      active ? 'text-emerald-700 bg-emerald-50/80' : 'text-slate-400 hover:text-slate-600'
+                      active ? 'text-[#C84A39] bg-[#FDF2F0]/80' : 'text-slate-400 hover:text-slate-600'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                     <span className="text-[10px] font-bold">{tab.label}</span>
                     {tab.count > 0 && (
-                      <span className="absolute top-1 right-4 w-4 h-4 rounded-full bg-emerald-700 text-white text-[9px] font-bold flex items-center justify-center">
+                      <span className="absolute top-1 right-4 w-4 h-4 rounded-full bg-[#C84A39] text-white text-[9px] font-bold flex items-center justify-center">
                         {tab.count}
                       </span>
                     )}
@@ -3527,7 +3527,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
         {/* Toast Notification */}
         {toastMsg && (
           <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center gap-2">
-            <Info className="w-3.5 h-3.5 text-emerald-400" />
+            <Info className="w-3.5 h-3.5 text-[#EA8C7E]" />
             {toastMsg}
           </div>
         )}
