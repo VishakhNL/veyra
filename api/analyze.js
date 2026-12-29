@@ -148,7 +148,7 @@ Counts required:
 - skinRecommendations: exactly 3 items`;
 
   // Default model can be overridden anytime via GEMINI_MODEL in Vercel without changing code
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
   try {
     const apiRes = await fetch(
