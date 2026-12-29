@@ -147,61 +147,99 @@ Counts required:
 - outfitRecommendations: exactly 4 items (Casual, Formal, Ethnic/Festive, Streetwear matching ${gender})
 - skinRecommendations: exactly 3 items`;
 
-  // Default model can be overridden anytime via GEMINI_MODEL in Vercel without changing code
-  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+ // Primary model can still be overridden via GEMINI_MODEL in Vercel
+  // (Note: gemini-3.1-flash-lite stays active until May 7, 2027)
+  const modelsToTry = [
+    ...new Set([
+      process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
+      'gemini-3.1-flash-lite',
+      'gemini-3.6-flash',
+      'gemini-3.8-flash',
+    ]),
+  ];
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  let lastStatus = 503;
+  let lastError = 'All AI models are temporarily busy. Please try again in a minute.';
 
   try {
-    const apiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: prompt }, ...imageParts],
-            },
-          ],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.4,
+    for (let i = 0; i < modelsToTry.length; i++) {
+      const model = modelsToTry[i];
+      const apiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
           },
-        }),
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [{ text: prompt }, ...imageParts],
+              },
+            ],
+            generationConfig: {
+              responseMimeType: 'application/json',
+            },
+          }),
+        }
+      );
+
+      const rawText = await apiRes.text();
+      let apiData = null;
+      try {
+        apiData = JSON.parse(rawText);
+      } catch {
+        apiData = null;
       }
-    );
 
-    const rawText = await apiRes.text();
-    let apiData = null;
-    try {
-      apiData = JSON.parse(rawText);
-    } catch {
-      apiData = null;
+      if (!apiRes.ok) {
+        lastStatus = apiRes.status;
+        lastError =
+          apiData?.error?.message ||
+          `Gemini API request failed (HTTP ${apiRes.status}).`;
+
+        const retryable = [404, 429, 500, 503, 504].includes(apiRes.status);
+        if (retryable && i < modelsToTry.length - 1) {
+          await sleep(750);
+          continue;
+        }
+        return res.status(lastStatus).json({ error: lastError });
+      }
+
+      const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (!candidateText) {
+        lastStatus = 502;
+        lastError = 'The AI model returned an empty response. Try clearer, well-lit photos.';
+        if (i < modelsToTry.length - 1) {
+          await sleep(500);
+          continue;
+        }
+        return res.status(502).json({ error: lastError });
+      }
+
+      const cleaned = candidateText
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/```$/i, '')
+        .trim();
+
+      try {
+        const parsed = JSON.parse(cleaned);
+        return res.status(200).json(parsed);
+      } catch {
+        lastStatus = 502;
+        lastError = 'The AI model returned invalid JSON. Please try again.';
+        if (i < modelsToTry.length - 1) {
+          await sleep(500);
+          continue;
+        }
+        return res.status(502).json({ error: lastError });
+      }
     }
 
-    if (!apiRes.ok) {
-      const msg =
-        apiData?.error?.message || `Gemini API request failed (HTTP ${apiRes.status}).`;
-      return res.status(apiRes.status).json({ error: msg });
-    }
-
-    const candidateText = apiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    if (!candidateText) {
-      return res.status(502).json({
-        error: 'The AI model returned an empty response. Try clearer, well-lit photos.',
-      });
-    }
-
-    const cleaned = candidateText
-      .replace(/^```json\s*/i, '')
-      .replace(/^```\s*/i, '')
-      .replace(/```$/i, '')
-      .trim();
-
-    const parsed = JSON.parse(cleaned);
-    return res.status(200).json(parsed);
+    return res.status(lastStatus).json({ error: lastError });
   } catch (err) {
     return res.status(500).json({
       error: err?.message || 'Failed to analyze photos on the server.',
