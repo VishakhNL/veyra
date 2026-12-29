@@ -1648,10 +1648,85 @@ const [isLiveScan, setIsLiveScan] = useState(false);
     setContextFilter('All');
     setForYouSubFilter('All');
   };
+// Merge Gemini's live AI recommendations ahead of catalog fallbacks
+  const activeCatalog = useMemo(() => {
+    if (!isLiveScan || !aiAnalysis) return CATALOG_ITEMS;
 
+    const normalizeList = (arr, category, idPrefix, defaultSwatches) => {
+      if (!Array.isArray(arr)) return [];
+      const toArray = (val) => (Array.isArray(val) ? val : val ? [val] : []);
+
+      return arr
+        .filter((rec) => rec && rec.title)
+        .map((rec, idx) => {
+          const score = Math.min(99, Math.max(50, Math.round(Number(rec.score) || 85)));
+          return {
+            id: `${idPrefix}-${idx}`,
+            isAiLive: true,
+            title: rec.title,
+            category,
+            subCategory: rec.subCategory || 'General',
+            gender: userProfile.gender || 'All / Unisex',
+            vibe: 'AI Tailored',
+            maintenance: 'Custom',
+            textures: aiAnalysis.hairTextureEstimate
+              ? [aiAnalysis.hairTextureEstimate]
+              : ['Straight', 'Wavy', 'Curly'],
+            baseScore: score,
+            swatches:
+              Array.isArray(rec.swatches) && rec.swatches.length
+                ? rec.swatches
+                : defaultSwatches,
+            contextScores: {
+              'Casual Outing': score,
+              Professional: score,
+              'Special Occasion': score,
+              Summer: score,
+              Winter: score,
+              Monsoon: score,
+            },
+            isQuickUpgrade: true,
+            why: toArray(rec.why),
+            pros: toArray(rec.pros),
+            cons: toArray(rec.cons),
+            concerns: rec.concerns || rec.avoidIf || '',
+            avoidIf: rec.avoidIf || '',
+            stylistTip: rec.stylistTip || '',
+            reviews: {
+              rating: 0,
+              count: 0,
+              quotes: [],
+            },
+          };
+        });
+    };
+
+    const liveHair = normalizeList(
+      aiAnalysis.hairRecommendations,
+      'Hair',
+      'ai-hair',
+      ['#2C241E', '#4A3C31', '#E6DFD5']
+    );
+    const liveOutfits = normalizeList(
+      aiAnalysis.outfitRecommendations,
+      'Outfits',
+      'ai-outfit',
+      ['#1E3A5F', '#F3EAD8', '#7B3F00']
+    );
+    const liveSkin = normalizeList(
+      aiAnalysis.skinRecommendations,
+      'Skin',
+      'ai-skin',
+      ['#D1FAE5', '#10B981', '#0F172A']
+    );
+
+    return [...liveHair, ...liveOutfits, ...liveSkin, ...CATALOG_ITEMS];
+  }, [isLiveScan, aiAnalysis, userProfile.gender]);
   // Ranked items for "For You"
   const rankedForYou = useMemo(() => {
-    let filtered = CATALOG_ITEMS.filter((item) => matchesGender(item, userProfile.gender));
+    let filtered = activeCatalog.filter(
+      (item) => item.isAiLive || matchesGender(item, userProfile.gender)
+    );
 
     if (forYouCategory !== 'All') {
       filtered = filtered.filter((item) =>
@@ -1670,11 +1745,17 @@ const [isLiveScan, setIsLiveScan] = useState(false);
     return filtered
       .map((item) => ({
         ...item,
-        matchScore: computeDynamicScore(item, activeOccasion, userPrefs, userProfile),
+        matchScore: item.isAiLive
+          ? item.baseScore
+          : computeDynamicScore(item, activeOccasion, userPrefs, userProfile),
       }))
-      .sort((a, b) => b.matchScore - a.matchScore);
-  }, [forYouCategory, contextFilter, forYouSubFilter, userPrefs, userProfile]);
-
+      .sort((a, b) => {
+        if (Boolean(b.isAiLive) !== Boolean(a.isAiLive)) {
+          return b.isAiLive ? 1 : -1;
+        }
+        return b.matchScore - a.matchScore;
+      });
+  }, [activeCatalog, forYouCategory, contextFilter, forYouSubFilter, userPrefs, userProfile]);
   const topPick = rankedForYou[0];
   const quickUpgrades = useMemo(() => {
     const quick = rankedForYou.filter((i) => i.isQuickUpgrade);
@@ -1691,9 +1772,11 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
   const filteredExplore = useMemo(() => {
     const targetCategory = exploreCategory === 'Dress' ? 'Outfits' : exploreCategory;
-    let list = CATALOG_ITEMS.filter(
-      (item) => item.category === targetCategory && matchesGender(item, userProfile.gender)
-    );
+    let list = activeCatalog.filter(
+    (item) =>
+      item.category === targetCategory &&
+      (item.isAiLive || matchesGender(item, userProfile.gender))
+  );
     if (exploreSubFilter !== 'All') {
       list = list.filter((item) => item.subCategory === exploreSubFilter);
     }
@@ -1705,13 +1788,21 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           item.subCategory.toLowerCase().includes(q)
       );
     }
-    const scored = list.map((item) => ({
-      ...item,
-      matchScore: computeDynamicScore(item, 'All', userPrefs, userProfile),
-    }));
-    return sortByMatch ? scored.sort((a, b) => b.matchScore - a.matchScore) : scored;
-  }, [exploreCategory, exploreSubFilter, exploreSearch, sortByMatch, userPrefs, userProfile]);
-
+   const scored = list.map((item) => ({
+    ...item,
+    matchScore: item.isAiLive
+      ? item.baseScore
+      : computeDynamicScore(item, 'All', userPrefs, userProfile),
+  }));
+  return sortByMatch
+    ? scored.sort((a, b) => {
+        if (Boolean(b.isAiLive) !== Boolean(a.isAiLive)) {
+          return b.isAiLive ? 1 : -1;
+        }
+        return b.matchScore - a.matchScore;
+      })
+    : scored;
+}, [activeCatalog, exploreCategory, exploreSubFilter, exploreSearch, sortByMatch, userPrefs, userProfile]);
   // Surprise Combo Generator logic
   const generateCombo = (occasionOverride) => {
     const occ = occasionOverride || surpriseOccasion;
@@ -1721,15 +1812,21 @@ const [isLiveScan, setIsLiveScan] = useState(false);
       return others[Math.floor(Math.random() * others.length)];
     };
 
-    const hairs = CATALOG_ITEMS.filter(
-      (i) => i.category === 'Hair' && matchesGender(i, userProfile.gender)
-    );
-    const outfits = CATALOG_ITEMS.filter(
-      (i) =>
-        i.category === 'Outfits' &&
-        i.subCategory !== 'Footwear & Accessories' &&
-        matchesGender(i, userProfile.gender)
-    );
+    const aiHairs = activeCatalog.filter((i) => i.isAiLive && i.category === 'Hair');
+  const hairs = aiHairs.length
+    ? aiHairs
+    : CATALOG_ITEMS.filter(
+        (i) => i.category === 'Hair' && matchesGender(i, userProfile.gender)
+      );
+  const aiOutfits = activeCatalog.filter((i) => i.isAiLive && i.category === 'Outfits');
+  const outfits = aiOutfits.length
+    ? aiOutfits
+    : CATALOG_ITEMS.filter(
+        (i) =>
+          i.category === 'Outfits' &&
+          i.subCategory !== 'Footwear & Accessories' &&
+          matchesGender(i, userProfile.gender)
+      );
     const footwears = CATALOG_ITEMS.filter(
       (i) =>
         i.category === 'Outfits' &&
@@ -1760,7 +1857,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
   // Saved items list
   const savedItemsList = useMemo(() => {
-    const allItems = [...CATALOG_ITEMS, ...COLOR_PALETTES];
+   const allItems = [...activeCatalog, ...COLOR_PALETTES];
     return allItems
       .filter((item) => savedIds.includes(item.id))
       .filter((item) => {
@@ -1772,7 +1869,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
         ...item,
         matchScore: computeDynamicScore(item, 'All', userPrefs, userProfile),
       }));
-  }, [savedIds, savedFilter, userPrefs, userProfile]);
+  }, [activeCatalog,savedIds, savedFilter, userPrefs, userProfile]);
 
   // ============================================================================
   // 4. RENDER ONBOARDING STEPS (1 - 5)
@@ -2195,13 +2292,16 @@ const [isLiveScan, setIsLiveScan] = useState(false);
     }
 
     // Step 5: 100% AI-Detected Style DNA Results
-    const skinNotes = getAgeSkinNotes(userProfile.ageRange);
+    const skinNotes =
+  isLiveScan && aiAnalysis?.skinNotes?.length
+    ? aiAnalysis.skinNotes
+    : getAgeSkinNotes(userProfile.ageRange);
     return (
       <div className="flex-1 flex flex-col justify-between p-5 bg-slate-50 overflow-y-auto">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            100% AI-Detected {usedSamplePhotos ? '· Sample Scan' : '· 3 Angles Analyzed'}
+            {isLiveScan ? 'Live AI Analysis' : 'Demo Preset · Sample Scan'}
           </div>
           <h2 className="text-2xl font-extrabold text-slate-900 mt-2">
             Hey {displayName}, here’s your Style DNA
@@ -2209,56 +2309,95 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           <p className="text-xs text-slate-500 mt-0.5">
             Tailored for <strong>{userProfile.gender}</strong> · <strong>{userProfile.ageRange}</strong>. Every match is scored against these traits.
           </p>
+          {isLiveScan && aiAnalysis?.summary && (
+  <p className="text-xs text-slate-700 bg-white border border-slate-200/80 rounded-xl px-3 py-2 mt-2 leading-snug">
+    {aiAnalysis.summary}
+  </p>
+)}
+{isLiveScan && aiAnalysis?.lightingNote && (
+  <p className="text-[10px] text-amber-700 bg-amber-50 border border-amber-200/70 rounded-xl px-3 py-1.5 mt-1.5 leading-snug">
+    {aiAnalysis.lightingNote}
+  </p>
+)}
 
           <div className="mt-4 space-y-3">
-            {/* Core Geometry & Undertone with Confidence Badges */}
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase text-slate-400">
-                    Face Shape
-                  </span>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
-                    94% conf.
-                  </span>
-                </div>
-                <div className="text-sm font-bold text-slate-900 mt-1">Soft Square</div>
-                <p className="text-[10px] text-slate-500 mt-0.5">Balanced forehead & cheeks</p>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase text-slate-400">
-                    Undertone
-                  </span>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
-                    92% conf.
-                  </span>
-                </div>
-                <div className="text-sm font-bold text-slate-900 mt-1">Warm-Olive</div>
-                <p className="text-[10px] text-slate-500 mt-0.5">Medium natural contrast</p>
-              </div>
-            </div>
-
-            {/* 5 Best Colors */}
-            <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-slate-800">Your 5 Best Colors</span>
-                <span className="text-[10px] text-emerald-700 font-semibold">High Harmony</span>
-              </div>
-              <div className="grid grid-cols-5 gap-2">
-                {BEST_COLORS.map((c) => (
-                  <div key={c.name} className="flex flex-col items-center gap-1">
-                    <div
-                      className="w-full h-9 rounded-xl border border-black/10 shadow-xs"
-                      style={{ backgroundColor: c.hex }}
-                    />
-                    <span className="text-[9px] font-medium text-slate-600 text-center leading-tight">
-                      {c.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+         {/* Core Geometry & Undertone with Confidence Badges */}
+     <div className="grid grid-cols-2 gap-2.5">
+       <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+         <div className="flex items-center justify-between">
+           <span className="text-[10px] font-semibold uppercase text-slate-400">
+             Face Shape
+           </span>
+           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+             {isLiveScan ? 'Live AI' : 'Demo'}
+           </span>
+         </div>
+         <div className="text-sm font-bold text-slate-900 mt-1">
+           {isLiveScan && aiAnalysis?.faceShape ? aiAnalysis.faceShape : 'Soft Square'}
+         </div>
+         <p className="text-[10px] text-slate-500 mt-0.5">
+           {isLiveScan && aiAnalysis?.jawline
+             ? aiAnalysis.jawline
+             : 'Balanced forehead & cheeks'}
+         </p>
+       </div>
+       <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+         <div className="flex items-center justify-between">
+           <span className="text-[10px] font-semibold uppercase text-slate-400">
+             Undertone
+           </span>
+           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+             {isLiveScan ? 'Live AI' : 'Demo'}
+           </span>
+         </div>
+         <div className="text-sm font-bold text-slate-900 mt-1">
+           {isLiveScan && aiAnalysis?.undertone ? aiAnalysis.undertone : 'Warm-Olive'}
+         </div>
+         <p className="text-[10px] text-slate-500 mt-0.5">
+           {isLiveScan && aiAnalysis?.contrast
+             ? `${aiAnalysis.contrast} natural contrast`
+             : 'Medium natural contrast'}
+         </p>
+       </div>
+     </div>
+{/* 5 Best Colors */}
+<div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+  <div className="flex items-center justify-between mb-2">
+    <span className="text-xs font-bold text-slate-800">Your 5 Best Colors</span>
+    <span className="text-[10px] text-emerald-700 font-semibold">
+      {isLiveScan ? 'Live AI · High Harmony' : 'Demo Preset'}
+    </span>
+  </div>
+  <div className="grid grid-cols-5 gap-2">
+    {(aiAnalysis?.bestColors?.length ? aiAnalysis.bestColors : BEST_COLORS).map((c, idx) => (
+      <div key={c.name || idx} className="flex flex-col items-center gap-1">
+        <div
+          className="w-full h-9 rounded-xl border border-black/10 shadow-xs"
+          style={{ backgroundColor: c.hex }}
+          title={c.reason || c.name}
+        />
+        <span className="text-[9px] font-medium text-slate-600 text-center leading-tight">
+          {c.name}
+        </span>
+      </div>
+    ))}
+  </div>
+  {isLiveScan && aiAnalysis?.bestColors?.some((c) => c.reason) && (
+    <div className="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5">
+      {aiAnalysis.bestColors.map((c, idx) => (
+        <div key={c.name || idx} className="flex items-start gap-2 text-[10px] text-slate-600 leading-snug">
+          <span
+            className="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0 mt-0.5"
+            style={{ backgroundColor: c.hex }}
+          />
+          <span>
+            <strong className="text-slate-700">{c.name}:</strong> {c.reason}
+          </span>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
 
             {/* Colors to Avoid */}
 <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
@@ -2496,7 +2635,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   <Award className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                   <p className="text-[11px] text-emerald-950 leading-snug line-clamp-2">
                     <span className="font-bold">Stylist’s Tip:</span>{' '}
-                    {getEliteAdvisorInsights(topPick, userProfile).stylistTip}
+                    {topPick?.stylistTip || getEliteAdvisorInsights(topPick, userProfile).stylistTip}
                   </p>
                 </div>
               </div>
@@ -3080,7 +3219,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                 </span>
               </div>
               <p className="text-xs text-white/95 leading-relaxed">
-                {eliteInsights.stylistTip}
+                {selectedItem?.stylistTip || eliteInsights.stylistTip}
               </p>
               <div className="pt-2 border-t border-white/10 space-y-1 text-[10px] text-slate-300">
                 <div>
@@ -3270,25 +3409,25 @@ const [isLiveScan, setIsLiveScan] = useState(false);
           <div className="grid grid-cols-2 gap-2.5 text-xs">
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
               <div className="text-slate-400 font-medium">Face Shape</div>
-              <div className="font-bold text-slate-900 mt-0.5">Soft Square (94%)</div>
+              <div className="font-bold text-slate-900 mt-0.5">{isLiveScan && aiAnalysis?.faceShape ? aiAnalysis.faceShape : 'Soft Square (Demo)'}</div>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
               <div className="text-slate-400 font-medium">Undertone</div>
-              <div className="font-bold text-slate-900 mt-0.5">Warm-Olive (92%)</div>
+              <div className="font-bold text-slate-900 mt-0.5">{isLiveScan && aiAnalysis?.undertone ? aiAnalysis.undertone : 'Warm-Olive (Demo)'}</div>
             </div>
           </div>
 
           <div>
             <div className="text-xs font-bold text-slate-700 mb-2">Best Colors</div>
             <div className="flex gap-2">
-              {BEST_COLORS.map((c) => (
-                <div
-                  key={c.name}
-                  className="w-8 h-8 rounded-lg border border-black/10"
-                  style={{ backgroundColor: c.hex }}
-                  title={c.name}
-                />
-              ))}
+             {(aiAnalysis?.bestColors?.length ? aiAnalysis.bestColors : BEST_COLORS).map((c, idx) => (
+  <div
+    key={c.name || idx}
+    className="w-8 h-8 rounded-lg border border-black/10"
+    style={{ backgroundColor: c.hex }}
+    title={c.reason ? `${c.name}: ${c.reason}` : c.name}
+  />
+))}
             </div>
           </div>
           <button
