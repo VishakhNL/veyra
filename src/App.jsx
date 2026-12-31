@@ -1276,7 +1276,7 @@ function StyleImage({
 }) {
   const [imgError, setImgError] = useState(false);
   const resolvedSrc = src || (item ? ITEM_IMAGES[item.id] : null);
-  const [c1, c2, c3] = item?.swatches || ['#047857', '#D1FAE5', '#F8FAFC'];
+  const [c1, c2, c3] = item?.swatches || ['#C84A39', '#FDF2F0', '#111827'];
   const isPortrait =
     item?.category === 'Hair' ||
     item?.category === 'Outfits' ||
@@ -1717,7 +1717,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
       aiAnalysis.skinRecommendations,
       'Skin',
       'ai-skin',
-      ['#D1FAE5', '#10B981', '#0F172A']
+      ['#FDF2F0', '#E05A47', '#111827']
     );
 
     return [...liveHair, ...liveOutfits, ...liveSkin, ...CATALOG_ITEMS];
