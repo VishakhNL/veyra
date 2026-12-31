@@ -2134,8 +2134,8 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             </p>
 
             {/* Daylight guidance box */}
-            <div className="mt-3.5 p-3 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-start gap-2.5 text-xs text-amber-900">
-              <Sun className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <div className="mt-3.5 p-3 rounded-2xl bg-[#FDF8F2] border border-[#EDE3D5] flex items-start gap-2.5 text-xs text-[#6B5B4B]">
+              <Sun className="w-4 h-4 text-[#9C7A5C] shrink-0 mt-0.5" />
               <span>
                 <strong>Daylight tip:</strong> Face a window in natural light, keep a neutral expression, and turn off beauty filters.
               </span>
@@ -2144,7 +2144,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
             {/* Instant 1-tap sample button */}
             <button
               onClick={handleUseSamplePhotos}
-              className="mt-3.5 w-full py-3 px-4 rounded-2xl bg-[#FDF2F0] hover:bg-[#FCE8E4] border border-[#F5C7BE] text-[#9E3528] font-semibold text-sm flex items-center justify-center gap-2 transition"
+              className="mt-3.5 w-full py-3 px-4 rounded-2xl bg-white hover:bg-[#FAF9F6] border border-[#111827] text-[#111827] font-semibold text-sm flex items-center justify-center gap-2 transition"
             >
               <Sparkles className="w-4 h-4" />
               Use Sample Multi-Angle Photos
