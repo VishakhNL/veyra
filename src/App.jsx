@@ -3462,7 +3462,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   V
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-extrabold tracking-tight text-slate-900 truncate">
+                  <div className="text-sm font-extrabold tracking-tight text-slate-900 capitalize truncate">
                     Hi, {displayName}
                   </div>
                   <div className="text-[10px] font-semibold text-[#C84A39] leading-none">
@@ -3474,7 +3474,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                 onClick={() => setShowDnaModal(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#F2B5AA] text-[11px] font-bold text-slate-700 shadow-xs transition shrink-0"
               >
-                <span className="w-2 h-2 rounded-full bg-[#FDF2F0]0" />
+                <span className="w-2 h-2 rounded-full bg-[#E05A47]" />
                 {userProfile.gender === 'All / Unisex' ? 'Unisex' : userProfile.gender} ·{' '}
                 {userProfile.ageRange}
               </button>
