@@ -1429,6 +1429,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
   const [waitlistUser, setWaitlistUser] = useState(false);
   const [waitlistCreator, setWaitlistCreator] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
+  const [showAiLogic, setShowAiLogic] = useState(false);
   const [showDnaModal, setShowDnaModal] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
   const toastTimerRef = useRef(null);
@@ -3214,13 +3215,18 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   <Award className="w-3.5 h-3.5" />
                   Master Stylist’s Playbook
                 </span>
-                <span className="text-[10px] font-semibold text-slate-300">
-                  3-Layer AI Logic
-                </span>
+                <button
+                type="button"
+                onClick={() => setShowAiLogic((prev) => !prev)}
+                className="text-[10px] font-semibold text-slate-300 hover:text-white underline-offset-2 hover:underline transition"
+              >
+                {showAiLogic ? 'Hide AI Logic ▲' : 'Why AI picked this ▾'}
+              </button>
               </div>
               <p className="text-xs text-white/95 leading-relaxed">
                 {selectedItem?.stylistTip || eliteInsights.stylistTip}
               </p>
+              {showAiLogic && (
               <div className="pt-2 border-t border-white/10 space-y-1 text-[10px] text-slate-300">
                 <div>
                   <span className="font-bold text-[#F2A699]">Layer 1 · Science:</span>{' '}
@@ -3231,6 +3237,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   {eliteInsights.trendSignal}
                 </div>
               </div>
+              )}
             </div>
 
             {/* Why It Suits You */}
