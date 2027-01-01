@@ -1897,37 +1897,40 @@ const [isLiveScan, setIsLiveScan] = useState(false);
               <span className="font-semibold text-[#9E3528]">No confusing quizzes.</span>
             </p>
 
-            <div className="mt-8 space-y-3">
-              {[
-                {
-                  icon: ScanFace,
-                  title: 'Multi-Angle AI Detection',
-                  desc: 'Auto-detects face shape, jawline, undertone & skin notes from 3 angles.',
-                },
-                {
-                  icon: Sparkles,
-                  title: 'Real Compatibility %',
-                  desc: 'Explains exactly why a cut or outfit works — plus honest pros & cons.',
-                },
-                {
-                  icon: Shuffle,
-                  title: 'AI Combo Generator',
-                  desc: 'Instant head-to-toe looks matched to your occasion & weather.',
-                },
-              ].map((feat, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[#FDF2F0] text-[#C84A39] flex items-center justify-center shrink-0">
-                    <feat.icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-slate-900">{feat.title}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">{feat.desc}</p>
-                  </div>
+            <div className="mt-8 space-y-4">
+              {/* Sample Result Preview Card */}
+              <div className="p-4 rounded-2xl bg-[#111827] text-white shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                    Sample Style DNA
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#E05A47] text-white text-[10px] font-bold">
+                    96% Match
+                  </span>
                 </div>
-              ))}
+                <div className="mt-2.5 text-lg font-extrabold tracking-tight">
+                  Soft Square · Warm Olive
+                </div>
+                <p className="text-xs text-slate-300 mt-1">
+                  Textured crop, crisp mid-taper, and earth-toned layers built around your face shape.
+                </p>
+              </div>
+
+              {/* Short 1-line checkmarks */}
+              <div className="space-y-1.5 text-xs text-slate-600 px-1">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0" />
+                  <span>Auto-detects face shape, jawline & undertone</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0" />
+                  <span>Honest match % for cuts, outfits & skincare</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#111827] shrink-0" />
+                  <span>Instant head-to-toe combos for any occasion</span>
+                </div>
+              </div>
             </div>
           </div>
 
