@@ -2081,7 +2081,7 @@ const [isLiveScan, setIsLiveScan] = useState(false);
     }
 
     if (step === 3) {
-      const canContinue = Boolean(photos.front && photos.left && photos.right);
+      const canContinue = Boolean(photos.front);
       const slots = [
         {
           key: 'front',
