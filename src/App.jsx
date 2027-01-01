@@ -1933,12 +1933,12 @@ const [isLiveScan, setIsLiveScan] = useState(false);
 
           <div className="pt-6 space-y-3">
             <div className="flex items-center gap-2 text-xs text-slate-500 bg-slate-100/90 px-3.5 py-2.5 rounded-xl">
-              <ShieldCheck className="w-4 h-4 text-[#C84A39] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#111827] shrink-0" />
               <span>Photos are analyzed locally for style traits only — delete anytime.</span>
             </div>
             <button
               onClick={() => setStep(2)}
-              className="w-full py-4 rounded-2xl bg-[#C84A39] hover:bg-[#B53F30] active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-[#C84A39]/20 transition flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-2xl bg-[#E05A47] hover:bg-[#C94B3A] active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-[#C84A39]/20 transition flex items-center justify-center gap-2"
             >
               Get Started
               <ChevronRight className="w-5 h-5" />
