@@ -2270,14 +2270,14 @@ const [isLiveScan, setIsLiveScan] = useState(false);
                   key={label}
                   className={`p-3.5 rounded-2xl border flex items-center gap-3 transition-all ${
                     done
-                      ? 'bg-white border-[#F5C7BE] text-slate-900'
+                      ? 'bg-white border-slate-200 text-slate-900'
                       : active
                       ? 'bg-[#FDF2F0]/70 border-[#F2B5AA] text-[#111827]'
                       : 'bg-slate-100/60 border-slate-200/60 text-slate-400'
                   }`}
                 >
                   {done ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#E05A47] shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#111827] shrink-0" />
                   ) : active ? (
                     <Loader2 className="w-5 h-5 text-[#C84A39] animate-spin shrink-0" />
                   ) : (
